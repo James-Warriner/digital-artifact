@@ -1,0 +1,49 @@
+package model;
+
+public abstract class User{
+    private static int nextId = 1;
+    private final int userId;
+    private final String firstName;
+    private final String lastName;
+    private final int age;
+
+    protected User(String firstName, String lastName, int age){
+        if (firstName == null || firstName.trim().isEmpty() || lastName == null || lastName.trim().isEmpty()){
+            throw new IllegalArgumentException("Populate names.");
+        }
+        if (age <= 0){
+            throw new IllegalArgumentException("Age must be positive");
+        }
+        this.userId = nextId++;
+        this.firstName = firstName.trim();
+        this.lastName = lastName.trim();
+        this.age = age;
+    }
+
+    public int getUserId(){
+        return userId;
+    }
+
+    public String getFirstName(){
+        return firstName;
+    }
+
+    public String getLastName(){
+        return lastName;
+    }
+
+    public String getFullName(){
+        return firstName + " " + lastName;
+    }
+
+    public int getAge(){
+        return age;
+    }
+
+    @Override
+    public String toString(){
+        return this.getRole() + ": " + this.getFullName() + " (ID " + this.userId + ")";
+    }
+
+    public abstract String getRole();
+}
