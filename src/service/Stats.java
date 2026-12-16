@@ -8,7 +8,7 @@ public class Stats{
     public static int getFighterWins(ArrayList<FightRecord> fights, Fighter fighter){
         int wins = 0;
         for (FightRecord fight : fights){
-            if (fight.getLoser().getUserId() == fighter.getUserId()){
+            if (fight.getWinner().getUserId() == fighter.getUserId()){
                 wins++;
             }
         }

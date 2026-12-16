@@ -22,6 +22,7 @@ public class MatchMaker{
             double score = scorer.score(user, fighter, records); // lower score means a closer match
             if (score < bestScore){
                 bestMatch = fighter;
+                bestScore = score;
             }
         }
 
