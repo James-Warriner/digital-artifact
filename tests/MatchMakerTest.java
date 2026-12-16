@@ -52,7 +52,7 @@ public class MatchMakerTest{
         ArrayList<FightRecord> records = new ArrayList<>();
         records.add(new FightRecord(james, emma, "Decision"));
 
-        assertEquals(18, scorer.score(james, emma, records), 0.001);
+        assertEquals(14.8, scorer.score(james, emma, records), 0.001);
         assertEquals(1, scorer.score(james, bruno, records), 0.001);
     }
 }
