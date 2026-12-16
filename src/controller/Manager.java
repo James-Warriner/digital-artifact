@@ -26,12 +26,12 @@ public class Manager{
     public void run(){
         System.out.println("Welcome to MMA Central. You must register as a fighter to start");
         Fighter user = createFighter();
-        user.toString();
+        System.out.println(user);
 
         //Runs until user exits
         while (true){
             printMenu();
-            int choice = readNumber("Choose an option:", 0, 4);
+            int choice = readNumber("Choose an option:", 0, 5);
             switch (choice){
                 case 0:
                     System.out.println("Leaving app");
@@ -48,6 +48,9 @@ public class Manager{
                 case 4:
                     addFightResult(user);
                     break;
+                case 5:
+                    searchRecords(records);
+                    break;
             }
         }
     }
@@ -59,6 +62,7 @@ public class Manager{
         System.out.println("2. Find a match");
         System.out.println("3. Join a gym");
         System.out.println("4. Add a fight result");
+        System.out.println("5. Search fight records");
         System.out.println("0. Exit");
     }
 
@@ -68,7 +72,7 @@ public class Manager{
         if (match == null){
             System.out.println("No opponents available");
         } else{
-            match.toString();
+            System.out.println(match);
         }
     }
 
@@ -94,7 +98,7 @@ public class Manager{
             System.out.println("No fighters found with that search");
         }
         for (Fighter fighter : results){
-            fighter.toString();
+            System.out.println(fighter);
         }
     }
 
@@ -133,7 +137,7 @@ public class Manager{
         }
         for (Fighter fighter : fighters){
             if (fighter.getUserId() != user.getUserId()){
-                fighter.toString();
+                System.out.println(fighter);
             }
         }
         int id = readNumber("Opponent ID (0 to cancel):", 0, Integer.MAX_VALUE);
