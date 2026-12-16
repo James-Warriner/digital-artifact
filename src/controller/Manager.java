@@ -79,7 +79,7 @@ public class Manager{
     private Fighter createFighter(){
         String firstName = readText("First name:");
         String lastName = readText("Last Name:");
-        int age = readNumber("Age:", 1, 120);
+        int age = readNumber("Age:", 16, 60);
         String stance = readText("Stance:");
         String style = readText("Style:");
         double weight = readWeight();
