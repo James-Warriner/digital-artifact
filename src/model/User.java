@@ -1,6 +1,7 @@
 package model;
 
 public abstract class User{
+    // ID created for fighters and coaches
     private static int nextId = 1;
     private final int userId;
     private final String firstName;

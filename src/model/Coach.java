@@ -6,7 +6,7 @@ public class Coach extends User{
     public Coach(String firstName, String lastName, int age, Gym gym){
         super(firstName, lastName, age);
         if (gym == null){
-            throw new IllegalArgumentException("A coach must have a gym.");
+            throw new IllegalArgumentException("A coach must have a gym."); // Error if no gym is assigned to a coach
         }
         this.gym = gym;
     }

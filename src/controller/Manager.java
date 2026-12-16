@@ -26,7 +26,7 @@ public class Manager{
     public void run(){
         System.out.println("Welcome to MMA Central. You must register as a fighter to start");
         Fighter user = createFighter();
-        displayFighter(user);
+        user.toString();
 
         //Runs until user exits
         while (true){
@@ -63,12 +63,12 @@ public class Manager{
     }
 
     private void findMatch(Fighter user){
-        Fighter match = matchMaker.findBestMatch(user, fighters, records); //Uses matchmaker service to find match
+        Fighter match = matchMaker.findBestMatch(user, fighters, records); //Uses matchmaker service to find best fighter match
 
         if (match == null){
             System.out.println("No opponents available");
         } else{
-            displayFighter(match);
+            match.toString();
         }
     }
 
@@ -85,9 +85,7 @@ public class Manager{
         return fighter;
     }
 
-    private void displayFighter(Fighter fighter){
-        System.out.println(fighter);
-    }
+    
 
     private void searchFighters(){
         String query = readText("Search by name, stance or style:");
@@ -96,7 +94,7 @@ public class Manager{
             System.out.println("No fighters found with that search");
         }
         for (Fighter fighter : results){
-            displayFighter(fighter);
+            fighter.toString();
         }
     }
 
@@ -135,7 +133,7 @@ public class Manager{
         }
         for (Fighter fighter : fighters){
             if (fighter.getUserId() != user.getUserId()){
-                displayFighter(fighter);
+                fighter.toString();
             }
         }
         int id = readNumber("Opponent ID (0 to cancel):", 0, Integer.MAX_VALUE);
@@ -159,6 +157,7 @@ public class Manager{
             loser = user;
         }
 
+        // Update fight records.
         records.add(new FightRecord(winner, loser, winBy));
         System.out.println("Fight result saved");
     }
@@ -195,6 +194,7 @@ public class Manager{
                 }
             } catch (NumberFormatException exception){
             }
+            //retry prompt
             System.out.println("Enter a whole number between " + minimumVal
                     + " and " + maximumVal + ".");
         }
@@ -204,10 +204,12 @@ public class Manager{
         while (true){
             try{
                 double weight = Double.parseDouble(readText("Weight in kilograms:"));
+                // check weight is a valid Double
                 if (Double.isFinite(weight) && weight > 0){
                     return weight;
                 }
             } catch (NumberFormatException exception){
+                // Ask when the number is not valid for weight
             }
             System.out.println("Weight must be a positive number");
         }

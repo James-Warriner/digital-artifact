@@ -15,12 +15,14 @@ public class RecordMatchScorer implements MatchScorer{
         
         int recordDiff = Math.abs(userRecord - opponentRecord);
 
-        return weightDiff + recordDiff;
+        // Weight difference counts less than fight history
+        return (weightDiff * 0.8) + recordDiff;
     }
 
     private int getRecordValue(Fighter fighter, ArrayList<FightRecord> records){
         int wins = Stats.getFighterWins(records, fighter);
         int losses = Stats.getFighterLosses(records, fighter);
+        // Fighters with no recorded fights start at zero.
         return wins - losses;
     }
 }

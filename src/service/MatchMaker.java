@@ -26,6 +26,7 @@ public class MatchMaker{
             }
         }
 
+        // Returns null if no fighter is found
         return bestMatch;
     }
 }

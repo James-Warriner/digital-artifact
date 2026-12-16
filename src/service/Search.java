@@ -6,6 +6,7 @@ import model.Fighter;
 import model.Gym;
 
 public class Search{
+    // Match by name, stance or style, ignoring capital/ lowercase and spaces
     public static ArrayList<Fighter> searchFighters(ArrayList<Fighter> fighters, String input){
 
         String searchText = input.trim().toLowerCase();
@@ -20,6 +21,7 @@ public class Search{
         return results;
     }
 
+    // Either participant's name can match
     public static ArrayList<FightRecord> searchRecords(ArrayList<FightRecord> records, String input){
 
         String searchText = input.trim().toLowerCase();

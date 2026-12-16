@@ -35,7 +35,7 @@ public class SampleData{
         fighters.add(islam);
         fighters.add(tony);
 
-        // Set all fighters gyms
+        // Randomise gym assignments, allows more sample data to be added without manually assigning gyms
         for (Fighter fighter : fighters){
             int rand = (int)(Math.random() * gyms.size());
             fighter.setGym(gyms.get(rand));
