@@ -8,11 +8,8 @@ public class RecordMatchScorer implements MatchScorer{
     @Override
     public double score(Fighter user, Fighter opponent, ArrayList<FightRecord> records){
         double weightDiff = Math.abs(user.getWeight() - opponent.getWeight());
-
         int userRecord = getRecordValue(user, records);
-
         int opponentRecord = getRecordValue(opponent, records);
-        
         int recordDiff = Math.abs(userRecord - opponentRecord);
 
         // Weight difference counts less than fight history

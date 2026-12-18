@@ -15,6 +15,7 @@ public class MatchMakerTest{
     private RecordMatchScorer scorer = new RecordMatchScorer();
     private MatchMaker matchMaker = new MatchMaker(scorer);
 
+    // ensure bruno is the closest match for james
     @Test
     public void findClosestMatch(){
         ArrayList<Fighter> fighters = new ArrayList<>();
@@ -25,6 +26,7 @@ public class MatchMakerTest{
         assertSame(bruno, matchMaker.findBestMatch(james, fighters, new ArrayList<>()));
     }
 
+    
     @Test
     public void cannotMatchYourself(){
         ArrayList<Fighter> fighters = new ArrayList<>();

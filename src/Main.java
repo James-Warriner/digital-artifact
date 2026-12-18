@@ -10,7 +10,7 @@ public class Main{
         MatchMaker matchMaker = new MatchMaker(new RecordMatchScorer());
         Scanner scanner = new Scanner(System.in);
 
-        Manager manager = new Manager(scanner, data.getFighters(), data.getGyms(), data.getRecords(), matchMaker);
+        Manager manager = new Manager(scanner, data.getFighters(), data.getGyms(), data.getRecords(), matchMaker); // Initiate a Manager instance to handle the application, passing required paramters.
         manager.run();
 
         }

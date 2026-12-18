@@ -1,7 +1,7 @@
 package model;
 
 public class Gym{
-    private static int nextId = 1;
+    private static int nextId = 1; // id shared across all instances to autoincrement
     private final int gymId;
     private final String gymName;
     private final String address;
@@ -11,7 +11,7 @@ public class Gym{
                 || address == null || address.trim().isEmpty()){
             throw new IllegalArgumentException("Gym name and address must not be blank.");
         }
-        this.gymId = nextId++;
+        this.gymId = nextId++; // increment id
         this.gymName = gymName.trim();
         this.address = address.trim();
     }

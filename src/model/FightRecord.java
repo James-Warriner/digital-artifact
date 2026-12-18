@@ -1,7 +1,8 @@
 package model;
 
+// class that represents a fight between 2 opponents
 public class FightRecord{
-    private static int nextId = 1;
+    private static int nextId = 1; // fight id for autoincrementing, shared across all instances
     private final int fightId;
     private final Fighter winner;
     private final Fighter loser;
@@ -36,7 +37,7 @@ public class FightRecord{
         return winBy;
     }
 
-    @Override
+    @Override // replace default toString() method
     public String toString(){
         return "Fight " + this.fightId + " ended with a " + this.winBy
                 + " in favour of " + this.winner;

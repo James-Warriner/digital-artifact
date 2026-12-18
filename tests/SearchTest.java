@@ -13,6 +13,7 @@ public class SearchTest{
     private Fighter james = new Fighter("James", "Warriner", 20, "Orthodox", "Kickboxing", 75);
     private Fighter emma = new Fighter("Emma", "Tagi", 19, "Orthodox", "Kickboxing", 59);
 
+    
     @Test
     public void searchByName(){
         ArrayList<Fighter> fighters = new ArrayList<>();

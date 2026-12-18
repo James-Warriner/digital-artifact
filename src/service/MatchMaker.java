@@ -13,7 +13,7 @@ public class MatchMaker{
 
     public Fighter findBestMatch(Fighter user, ArrayList<Fighter> fighters, ArrayList<FightRecord> records){
         Fighter bestMatch = null;
-        double bestScore = Double.MAX_VALUE;
+        double bestScore = Double.MAX_VALUE; // start with maximum double value. Best = lowest
 
         for (Fighter fighter : fighters){
             if (fighter.getUserId() == user.getUserId()){ //dont match the user to themselves
